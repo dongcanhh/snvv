@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nocturne Love - Welcome</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+body {
+    background: #0d0d11; 
+    margin: 0;
+    font-family: sans-serif;
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+</style>
+</head>
+
+<body class="relative min-h-screen flex flex-col items-center justify-between p-6 xs:p-8 select-none z-10">
+
+<div id="canvas-container" class="fixed inset-0 pointer-events-none"></div>
+
+<header class="relative z-20 text-center mt-10 md:mt-12 fade-in" style="animation-delay:4.5s">
+    <p class="text-[#e9c0c5] tracking-[0.4em] text-[18px] md:text-[20px] uppercase font-semibold">
+        ✦ 21.06.2026 ✦
+    </p>
+</header>
+
+<main class="relative z-20 text-center space-y-6 mb-12 md:mb-16运行 fade-in" style="animation-delay:5s">
+    <h1 class="font-serif italic text-[15px] xs:text-[17px] sm:text-xl md:text-2xl text-white/90 px-2 max-w-full mx-auto leading-relaxed whitespace-nowrap">
+        Ngày đặc biệt của người đặc biệt...
+    </h1>
+
+    <button onclick="startJourney()"
+        class="mx-auto block bg-white/5 backdrop-blur-md border border-white/10 text-white/80 px-10 py-3.5 rounded-full text-xs tracking-widest uppercase hover:bg-[#fce4e6] hover:text-[#131317] transition-all duration-500 active:scale-95 shadow-lg">
+         ➜
+    </button>
+</main>
+
+<script>
+/* ==========================================
+   NÂNG CẤP HIỆU ỨNG TRÁI TIM SIÊU ĐẶC SẮC
+========================================== */
+
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+camera.position.z = 320;
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+container.appendChild(renderer.domElement);
+
+function createGlowTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255,255,255,1)');
+    gradient.addColorStop(0.2, 'rgba(233,192,197,1)');
+    gradient.addColorStop(0.5, 'rgba(212,144,153,0.5)');
+    gradient.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(canvas);
+}
+
+const targetPositions = [];
+const initialPositions = [];
+const randomDynamics = []; 
+const totalPoints = 2500; 
+
+for (let i = 0; i < totalPoints; i++) {
+    const t = (i / totalPoints) * Math.PI * 2;
+    
+    const x = 16 * Math.pow(Math.sin(t), 3) * 5.3 + (Math.random() - 0.5) * 8;
+    const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 5.3 + (Math.random() - 0.5) * 8;
+    const z = (Math.random() - 0.5) * 15;
+    
+    targetPositions.push(x, y, z);
+
+    const spread = 3.5;
+    initialPositions.push(
+        x * spread + (Math.random() - 0.5) * 300,
+        y * spread + (Math.random() - 0.5) * 300,
+        z * spread + (Math.random() - 0.5) * 300
+    );
+
+    randomDynamics.push(Math.random() * Math.PI * 2, Math.random() * 0.5 + 0.5);
+}
+
+const geometry = new THREE.BufferGeometry();
+const currentPositions = new Float32Array(initialPositions);
+geometry.setAttribute('position', new THREE.BufferAttribute(currentPositions, 3));
+
+const material = new THREE.PointsMaterial({
+    color: 0xe9c0c5,
+    size: 4.2, 
+    map: createGlowTexture(),
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending, 
+    depthWrite: false
+});
+
+const heart = new THREE.Points(geometry, material);
+heart.position.y = 15; 
+scene.add(heart);
+
+const timeline = gsap.timeline();
+timeline.to(material, { opacity: 1, duration: 2.5 });
+
+const positionAttr = geometry.attributes.position;
+timeline.to(currentPositions, {
+    endArray: targetPositions,
+    duration: 4.0,
+    ease: "power4.inOut",
+    onUpdate: () => { positionAttr.needsUpdate = true; }
+}, "-=0.5");
+
+timeline.from(heart.rotation, { z: Math.PI * 0.5, duration: 4.5, ease: "power3.out" }, "<");
+
+timeline.add(() => {
+    gsap.to(heart.scale, {
+        x: 1.04, y: 1.04, z: 1.04,
+        duration: 1.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+    });
+});
+
+let clock = new THREE.Clock();
+
+function animate() {
+    requestAnimationFrame(animate);
+    
+    const elapsedTime = clock.getElapsedTime();
+    const positions = geometry.attributes.position.array;
+
+    const r = 0.85 + Math.sin(elapsedTime * 0.5) * 0.15;
+    const g = 0.65 + Math.cos(elapsedTime * 0.7) * 0.15;
+    const b = 0.75 + Math.sin(elapsedTime * 0.9) * 0.15;
+    material.color.setRGB(r, g, b);
+
+    if (elapsedTime > 3.0) {
+        for (let i = 0; i < totalPoints; i++) {
+            const idx = i * 3;
+            const dynIdx = i * 2;
+            const waveOffset = randomDynamics[dynIdx];
+            const waveSpeed = randomDynamics[dynIdx + 1];
+
+            positions[idx] += Math.sin(elapsedTime * waveSpeed + waveOffset) * 0.08; 
+            positions[idx + 1] += Math.cos(elapsedTime * waveSpeed + waveOffset) * 0.08; 
+        }
+        positionAttr.needsUpdate = true;
+    }
+
+    heart.rotation.y = Math.sin(elapsedTime * 0.2) * 0.15;
+    heart.rotation.x = Math.cos(elapsedTime * 0.1) * 0.05;
+
+    renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function startJourney() {
+    window.location.href = 'wishes.html';
+}
+</script>
+
+</body>
+</html>

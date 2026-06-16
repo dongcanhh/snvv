@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nocturne Love - Wishes</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* TỐI ƯU TẠI ĐÂY: Kích hoạt khả năng cuộn và hiệu ứng phản hồi kéo chạm (overscroll) */
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* TỐI ƯU TẠI ĐÂY: Thay đổi min-h-screen/100vh thành 101vh để tạo vùng đệm vuốt nhún trên thiết bị di động */
+body{
+    background:#131317;
+    color:white;
+    font-family:'Inter',sans-serif;
+    min-height:101vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    opacity:1;
+    transition: opacity 0.6s ease;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+.font-serif{
+    font-family:'Playfair Display',serif;
+}
+
+.star{
+    position:fixed;
+    background:white;
+    border-radius:50%;
+    opacity:.4;
+    animation:blink 3s infinite ease-in-out;
+    pointer-events:none;
+    z-index:0;
+}
+@keyframes blink{
+    0%,100%{ opacity:.2; transform:scale(.8); }
+    50%{ opacity:.8; transform:scale(1.2); }
+}
+
+.fade-in-up{
+    opacity:0;
+    animation:fadeInUp 1.5s cubic-bezier(.25,1,.5,1) forwards;
+}
+@keyframes fadeInUp{
+    from{ opacity:0; transform:translateY(20px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.glass-card{
+    background:rgba(255,255,255,.02);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.05);
+    padding:30px 25px;
+    border-radius:35px;
+    max-width:450px;
+    margin:0 auto;
+}
+
+@media (max-width: 600px) {
+    .glass-card { padding: 20px 16px; border-radius: 25px; }
+    .glass-card h2 { font-size: 24px !important; }
+    .glass-card p { font-size: 13px; }
+}
+
+@media (max-width: 400px) {
+    .glass-card { padding: 16px 12px; border-radius: 20px; }
+    .glass-card h2 { font-size: 20px !important; }
+    .glass-card p { font-size: 12px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="star-container" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></div>
+
+<main class="relative z-10 w-full max-w-md text-center space-y-6 px-4" style="padding:20px 0;">
+
+    <p class="text-[#e9c0c5] tracking-[0.4em] text-[14px] uppercase font-semibold fade-in-up" style="animation-delay:.3s">
+        ✦ GỬI CÔ NGỐC ĐÁNG YÊU ✦
+    </p>
+
+    <div class="glass-card fade-in-up" style="animation-delay:.8s">
+        <h2 class="text-3xl italic text-white/90 leading-snug" style="font-family: 'Inter', Arial, sans-serif;">
+            Điều đầu tiên tôi muốn gửi đến em...
+        </h2>
+        <div class="w-12 h-px bg-[#e9c0c5]/30 mx-auto my-4"></div>
+        <div class="text-white/70 italic space-y-4 text-sm leading-relaxed font-light text-justify">
+            <p>Tôi muốn gửi đến em những điều tốt đẹp nhất ngay từ khoảnh khắc này.</p>
+            <p>Mong rằng mỗi ngày trôi qua đối với em đều là một ngày ngập tràn niềm vui.</p>
+            <p>Mong thế giới này luôn dịu dàng với em và mong nụ cười của em sẽ luôn hiện diện trên môi. ❤️</p>
+        </div>
+    </div>
+
+    <div class="fade-in-up" style="animation-delay:1.5s">
+        <button onclick="navigateToGift()" class="bg-[#fce4e6] text-[#131317] px-10 py-4 rounded-full font-bold shadow-[0_0_30px_rgba(233,192,197,0.2)] active:scale-95 transition-all text-xs tracking-widest uppercase">➜</button>
+    </div>
+
+</main>
+
+<script>
+const container = document.getElementById('star-container');
+for(let i=0;i<50;i++){
+    const star = document.createElement('div');
+    star.className='star';
+    star.style.width=Math.random()*2.5+'px';
+    star.style.height=star.style.width;
+    star.style.left=Math.random()*100+'vw';
+    star.style.top=Math.random()*100+'vh';
+    star.style.animationDelay=Math.random()*3+'s';
+    container.appendChild(star);
+}
+
+function navigateToGift(){
+    document.body.classList.add('fade-out');
+    setTimeout(function(){
+        window.location.href='gift.html';
+    }, 500);
+}
+</script>
+
+</body>
+</html>

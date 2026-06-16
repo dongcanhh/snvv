@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nocturne Love - Countdown</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#e9c0c5;
+    --surface:#131317;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+body{
+    font-family:'Inter','Arial',sans-serif;
+    background-color:var(--surface);
+    color:white;
+    overflow:hidden;
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+}
+
+.font-serif{
+    font-family:'Playfair Display','Times New Roman',serif;
+}
+
+.star{
+    position:fixed;
+    background:white;
+    border-radius:50%;
+    opacity:.5;
+    animation:fall linear infinite;
+    pointer-events:none;
+    z-index:0;
+}
+
+@keyframes fall{
+    from{ transform:translateY(-10vh) translateX(0); opacity:1; }
+    to{ transform:translateY(110vh) translateX(20px); opacity:0; }
+}
+
+.glass{
+    background:rgba(255,255,255,.03);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.glow-text{
+    text-shadow:0 0 20px rgba(233,192,197,.5);
+}
+
+.count-box{
+    transition:.3s;
+    text-align:center;
+    padding:12px 4px 10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:70px;
+}
+
+.count-box:hover{
+    transform:translateY(-3px);
+}
+
+/* ====== SỐ ĐẾM ====== */
+.count-number {
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 800;
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, #fce4e6 0%, #e9c0c5 50%, #d4a0a5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(233,192,197,0.15);
+    line-height: 1.2;
+    transition: transform 0.2s ease;
+}
+
+.count-box:hover .count-number {
+    transform: scale(1.05);
+}
+
+.count-label {
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-top: 2px;
+}
+
+/* ====== GRID 4 CỘT ĐỀU NHAU ====== */
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 480px) {
+    .countdown-grid {
+        gap: 5px;
+        max-width: 100%;
+    }
+    .count-number {
+        font-size: 2rem;
+    }
+    .count-box {
+        padding: 8px 2px 6px;
+        min-height: 55px;
+        border-radius: 12px !important;
+    }
+    .count-label {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 360px) {
+    .count-number {
+        font-size: 1.6rem;
+    }
+    .count-box {
+        padding: 6px 2px 4px;
+        min-height: 45px;
+        border-radius: 10px !important;
+    }
+    .count-label {
+        font-size: 6px;
+    }
+    .countdown-grid {
+        gap: 3px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="star-container" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></div>
+
+<header class="absolute top-0 w-full p-6 flex justify-between items-center z-20">
+    <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#e9c0c5]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l2.4 7.2h7.6l-6.1 4.5 2.3 7.3-6.2-4.6-6.2 4.6 2.3-7.3-6.1-4.5h7.6z"/>
+        </svg>
+    </div>
+</header>
+
+<main class="relative z-10 text-center w-full max-w-md mx-auto" style="padding: 20px 0 10px;">
+
+    <div class="space-y-2">
+        <p class="text-[#e9c0c5] tracking-[0.3em] text-[10px] font-bold uppercase" style="font-family: 'Inter', Arial, sans-serif;">
+            ✨ MỘT NGÀY ĐẶC BIỆT ĐANG ĐẾN ✨
+        </p>
+        <h1 style="font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-size: 34px; font-weight: 700; font-style: italic; color: #e9c0c5; text-shadow: 0 0 20px rgba(233,192,197,.5);">
+            Còn
+        </h1>
+    </div>
+
+    <!-- 4 Ô ĐỀU NHAU BẰNG GRID -->
+    <div class="countdown-grid">
+
+        <div class="count-box glass rounded-2xl">
+            <div id="days" class="count-number">00</div>
+            <span class="count-label">NGÀY</span>
+        </div>
+
+        <div class="count-box glass rounded-2xl">
+            <div id="hours" class="count-number">00</div>
+            <span class="count-label">GIỜ</span>
+        </div>
+
+        <div class="count-box glass rounded-2xl">
+            <div id="minutes" class="count-number">00</div>
+            <span class="count-label">PHÚT</span>
+        </div>
+
+        <div class="count-box glass rounded-2xl">
+            <div id="seconds" class="count-number">00</div>
+            <span class="count-label">GIÂY</span>
+        </div>
+
+    </div>
+
+    <div class="mt-6">
+        <button onclick="navigateToIndex()" class="bg-[#fce4e6] text-[#131317] px-10 py-3 rounded-full font-bold shadow-[0_0_30px_rgba(233,192,197,0.3)] active:scale-95 transition-all uppercase tracking-widest text-xs" style="font-family: 'Inter', Arial, sans-serif;">
+            ➜
+        </button>
+    </div>
+
+</main>
+
+<script>
+    
+/* =========================
+   STAR EFFECT
+========================= */
+
+const container = document.getElementById('star-container');
+for(let i=0;i<60;i++){
+    const star = document.createElement('div');
+    star.className='star';
+    const size=(Math.random()*3+1)+'px';
+    star.style.width=size;
+    star.style.height=size;
+    star.style.left=Math.random()*100+'vw';
+    star.style.animationDuration=(Math.random()*4+2)+'s';
+    star.style.animationDelay=(Math.random()*5)+'s';
+    container.appendChild(star);
+}
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+const targetDate = new Date(2026, 5, 21, 0, 0, 0);
+
+function updateCountdown(){
+
+const now = new Date().getTime();
+const distance = targetDate - now;
+
+if(distance <= 0){
+    document.getElementById('days').innerText='00';
+    document.getElementById('hours').innerText='00';
+    document.getElementById('minutes').innerText='00';
+    document.getElementById('seconds').innerText='00';
+    return;
+}
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+animateNumber('days', days);
+animateNumber('hours', hours);
+animateNumber('minutes', minutes);
+animateNumber('seconds', seconds);
+
+}
+
+function animateNumber(id, value){
+    const el = document.getElementById(id);
+    const text = String(value).padStart(2,'0');
+    if(el.innerText!==text){
+        el.style.transform='scale(1.08)';
+        setTimeout(()=>{ el.style.transform='scale(1)'; },150);
+        el.innerText=text;
+    }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function navigateToIndex(){
+    window.location.href='index.html';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nocturne Love - Video</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* TỐI ƯU TẠI ĐÂY: Đồng bộ mở khóa chức năng cuộn và hiệu ứng phản hồi kéo chạm (overscroll) cho toàn trang */
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* TỐI ƯU TẠI ĐÂY: Thay đổi min-h-screen/100vh thành 101vh để kích hoạt vùng đệm đàn hồi của trình duyệt di động */
+body{
+    background:#131317;
+    color:white;
+    font-family:'Inter','Arial',sans-serif;
+    min-height:101vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    opacity:1;
+    transition: opacity 0.6s ease;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+.font-serif{
+    font-family:'Playfair Display','Times New Roman',serif;
+}
+
+.video-box{
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:30px;
+    overflow:hidden;
+    background:black;
+    box-shadow:0 0 50px rgba(0,0,0,.5);
+    width:100%;
+    max-width:400px;
+    margin:0 auto;
+}
+
+.star{
+    position:fixed;
+    background:white;
+    border-radius:50%;
+    opacity:.4;
+    animation:fall linear infinite;
+    pointer-events:none;
+    z-index:0;
+}
+@keyframes fall{
+    from{ transform:translateY(-10vh); }
+    to{ transform:translateY(110vh); }
+}
+
+.fade-out{ opacity:0; transition: opacity 1s ease; }
+
+@media (max-width: 480px) {
+    .video-box { border-radius: 20px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="star-container" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></div>
+
+<div class="text-center space-y-6 w-full max-w-sm z-10" style="padding:20px 0;">
+
+    <p class="text-[#e9c0c5] tracking-[0.3em] text-[10px] italic">✦ MỘT LỜI NHẮN VIDEO ĐẶC BIỆT ✦</p>
+
+    <div class="video-box aspect-[3/4] relative w-full">
+        <video id="memories-video" class="w-full h-full object-cover" controls poster="poster.jpg">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="space-y-4">
+        <div class="w-px h-12 bg-gradient-to-b from-transparent via-[#e9c0c5] to-transparent mx-auto"></div>
+        <p class="text-[13px] tracking-[0.05em] text-white font-light leading-relaxed text-center max-w-xs mx-auto">
+            LẦN THỨ 2 TÔI VIẾT THƯ TAY CHO EM NHI, CŨNG NGỰA NGỰA QUAY LẠI ĐỂ LƯU LẠI KHOẢNH KHẮC NÀY.
+        </p>
+    </div>
+
+    <button onclick="goEnding()" class="bg-[#e9c0c5] text-[#131317] px-12 py-4 rounded-full font-bold shadow-[0_0_30px_rgba(233,192,197,0.3)] active:scale-95 transition-all uppercase tracking-widest text-xs">→</button>
+
+</div>
+
+<script>
+const starContainer = document.getElementById('star-container');
+for(let i=0;i<40;i++){
+    const star = document.createElement('div');
+    star.className='star';
+    const size=(Math.random()*2+1)+'px';
+    star.style.width=size; star.style.height=size;
+    star.style.left=Math.random()*100+'vw';
+    star.style.animationDuration=(Math.random()*5+2)+'s';
+    starContainer.appendChild(star);
+}
+
+const video = document.getElementById('memories-video');
+video.addEventListener('ended', ()=>{ goEnding(); });
+
+function goEnding(){
+    document.body.classList.add('fade-out');
+    setTimeout(function(){
+        window.location.href='ending.html';
+    }, 500);
+}
+</script>
+
+</body>
+</html>

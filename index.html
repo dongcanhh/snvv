@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nocturne Love - Countdown</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+body {
+    font-family: 'Inter', 'Arial', sans-serif;
+    background: radial-gradient(circle at center, #1c1517 0%, #0d0d11 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 1;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+/* KHAI BÁO FONT CHỮ NGHỆ THUẬT MỚI */
+.font-premium-serif {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+}
+
+.star {
+    position: fixed;
+    background: linear-gradient(to bottom, rgba(255,255,255,1), rgba(233,192,197,0));
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    30% { opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.count-box {
+    position: relative;
+    text-align: center;
+    padding: 18px 4px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 95px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+}
+
+.count-box:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(233, 192, 197, 0.3);
+    box-shadow: 0 20px 40px rgba(233, 192, 197, 0.1);
+}
+
+.count-number {
+    font-weight: 800;
+    font-size: 3rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #fce4e6 40%, #e9c0c5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.count-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(233, 192, 197, 0.6);
+    margin-top: 6px;
+}
+
+.btn-premium {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.btn-premium:hover {
+    background: #fce4e6;
+    color: #131317;
+    border-color: #fce4e6;
+    box-shadow: 0 15px 35px rgba(233, 192, 197, 0.3);
+}
+
+@media (max-width: 480px) {
+    .countdown-grid { gap: 8px; }
+    .count-box { padding: 14px 2px 10px; min-height: 75px; border-radius: 16px !important; }
+    .count-number { font-size: 2.1rem; }
+    .count-label { font-size: 8px; letter-spacing: 1.5px; margin-top: 4px; }
+}
+
+@media (max-width: 360px) {
+    .countdown-grid { gap: 6px; }
+    .count-box { padding: 12px 2px 8px; min-height: 65px; border-radius: 12px !important; }
+    .count-number { font-size: 1.7rem; }
+    .count-label { font-size: 7px; letter-spacing: 1px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="star-container" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></div>
+
+<main class="relative z-10 text-center w-full max-w-md mx-auto space-y-8" style="padding: 10px 0;">
+
+    <div class="space-y-2">
+        <p class="text-[#e9c0c5]/80 tracking-[0.35em] text-[10px] sm:text-[11px] font-semibold uppercase" style="font-family: 'Inter', Arial, sans-serif;">
+            ✨ MỘT NGÀY ĐẶC BIỆT ĐANG ĐẾN ✨
+        </p>
+        <h1 class="font-premium-serif italic font-normal text-[46px] text-[#e9c0c5] leading-none tracking-wide" style="text-shadow: 0 0 20px rgba(233,192,197,0.25);">
+            Đợi...
+        </h1>
+    </div>
+
+    <div class="countdown-grid">
+        <div class="count-box glass rounded-2xl">
+            <div id="days" class="count-number">00</div>
+            <span class="count-label">Ngày</span>
+        </div>
+        <div class="count-box glass rounded-2xl">
+            <div id="hours" class="count-number">00</div>
+            <span class="count-label">Giờ</span>
+        </div>
+        <div class="count-box glass rounded-2xl">
+            <div id="minutes" class="count-number">00</div>
+            <span class="count-label">Phút</span>
+        </div>
+        <div class="count-box glass rounded-2xl">
+            <div id="seconds" class="count-number">00</div>
+            <span class="count-label">Giây</span>
+        </div>
+    </div>
+
+    <div class="pt-2">
+        <button onclick="navigateToWelcome()" 
+            class="btn-premium px-12 py-4 rounded-full font-bold active:scale-95 transition-all duration-500 uppercase tracking-widest text-xs" 
+            style="font-family: 'Inter', Arial, sans-serif;">
+            ➜
+        </button>
+    </div>
+
+</main>
+
+<script>
+const container = document.getElementById('star-container');
+for(let i=0; i<45; i++){
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = (Math.random() * 2 + 1) + 'px';
+    star.style.width = size;
+    star.style.height = size;
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.animationDuration = (Math.random() * 5 + 4) + 's';
+    star.style.animationDelay = (Math.random() * 6) + 's';
+    container.appendChild(star);
+}
+
+const targetDate = new Date(2026, 5, 21, 0, 0, 0);
+
+function updateCountdown(){
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if(distance <= 0){
+        document.getElementById('days').innerText = '00';
+        document.getElementById('hours').innerText = '00';
+        document.getElementById('minutes').innerText = '00';
+        document.getElementById('seconds').innerText = '00';
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    animateNumber('days', days);
+    animateNumber('hours', hours);
+    animateNumber('minutes', minutes);
+    animateNumber('seconds', seconds);
+}
+
+function animateNumber(id, value){
+    const el = document.getElementById(id);
+    const text = String(value).padStart(2, '0');
+    if(el.innerText !== text){
+        el.innerText = text;
+        el.style.transform = 'scale(1.05)';
+        setTimeout(() => { el.style.transform = 'scale(1)'; }, 150);
+    }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function navigateToWelcome(){
+    document.body.classList.add('fade-out');
+    setTimeout(function(){
+        window.location.href = 'welcome.html';
+    }, 600);
+}
+</script>
+
+</body>
+</html>

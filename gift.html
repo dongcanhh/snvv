@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nocturne Love - Gift</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* TỐI ƯU TẠI ĐÂY: Cho phép cuộn dọc và tạo hiệu ứng nhún phản hồi trên di động */
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* TỐI ƯU TẠI ĐÂY: Nâng chiều cao lên 101vh tạo vùng đệm giả giúp mở khóa tính năng vuốt kéo */
+body{
+    background:#131317;
+    color:white;
+    font-family:'Inter','Arial',sans-serif;
+    min-height:101vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+    opacity:1;
+    transition: opacity 0.6s ease;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+.font-serif{
+    font-family:'Playfair Display','Times New Roman',serif;
+}
+
+.star{
+    position:fixed;
+    background:white;
+    border-radius:50%;
+    opacity:.35;
+    animation:fall linear infinite;
+    pointer-events:none;
+    z-index:0;
+}
+
+@keyframes fall{
+    from{ transform:translateY(-10vh); }
+    to{ transform:translateY(110vh); }
+}
+
+/* TỐI ƯU TẠI ĐÂY: Đổi sang position fixed để slide ảnh luôn ôm trọn màn hình khi kéo vuốt nhấp nhô */
+.slide{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition: opacity 2s ease;
+}
+.slide.active{
+    opacity:1;
+    animation: kenburns 8s ease forwards;
+}
+
+@keyframes kenburns{
+    from{ transform:scale(1); }
+    to{ transform:scale(1.15); }
+}
+
+/* TỐI ƯU TẠI ĐÂY: Chuyển lớp phủ tối sang fixed tương thích với slide nền */
+.overlay{
+    position:fixed;
+    inset:0;
+    background: linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,.15));
+}
+
+.content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:20;
+    padding:20px;
+}
+
+.title{
+    color:#e9c0c5;
+    font-size:34px;
+    text-align:center;
+    text-shadow: 0 0 20px rgba(233,192,197,.5);
+}
+.subtitle{
+    color:rgba(255,255,255,.4);
+    margin-top:15px;
+    font-size:14px;
+}
+.small-title{
+    color:rgba(255,255,255,.5);
+    letter-spacing:4px;
+    font-size:10px;
+    margin-bottom:25px;
+}
+
+@media (max-width: 600px) {
+    .title { font-size: 24px; }
+    .small-title { font-size: 9px; letter-spacing: 3px; }
+    .subtitle { font-size: 12px; }
+}
+
+@media (max-width: 400px) {
+    .title { font-size: 20px; }
+    .content { padding: 10px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="star-container" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></div>
+
+<div onclick="navigateToMessage()" class="fixed inset-0 cursor-pointer" style="z-index:1;">
+    <img src="anh1.jpg" class="slide active">
+    <img src="anh2.jpg" class="slide">
+    <img src="anh3.jpg" class="slide">
+    <img src="anh4.jpg" class="slide">
+    <div class="overlay"></div>
+    <div class="content">
+        <p class="small-title">✦ MÓN QUÀ DÀNH CHO EM ✦</p>
+        <h1 class="font-serif title">Món quà này dành riêng cho em ❤️</h1>
+        <p class="subtitle">Chạm bất kỳ đâu để tiếp tục</p>
+    </div>
+</div>
+
+<script>
+const container = document.getElementById('star-container');
+for(let i=0;i<40;i++){
+    const star = document.createElement('div');
+    star.className='star';
+    const size = Math.random()*2+1;
+    star.style.width=size+'px';
+    star.style.height=size+'px';
+    star.style.left=Math.random()*100+'vw';
+    star.style.animationDuration=(Math.random()*4+3)+'s';
+    container.appendChild(star);
+}
+
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+setInterval(()=>{
+    slides[current].classList.remove('active');
+    current++;
+    if(current>=slides.length){ current=0; }
+    slides[current].classList.add('active');
+},5000);
+
+function navigateToMessage(){
+    document.body.classList.add('fade-out');
+    setTimeout(function(){
+        window.location.href='message.html';
+    }, 500);
+}
+</script>
+
+</body>
+</html>
